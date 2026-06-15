@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorting Nanas Subang</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       HALAMAN 1 — LANDING
+  ══════════════════════════════════════ -->
+  <div id="page-landing" class="page active">
+
+    <div class="landing-bg">
+      <span class="bg-emoji">🍍</span>
+      <span class="bg-emoji">🍍</span>
+      <span class="bg-emoji">🍍</span>
+    </div>
+
+    <div class="landing-inner">
+
+      <div class="landing-badge">Strategi Algoritma · Universitas Ahmad Dahlan</div>
+
+      <div class="landing-hero">
+        <div class="hero-icon">🍍</div>
+        <h1>Subang,<br>Kota Nanas</h1>
+        <p class="hero-tagline">Penghasil nanas terbesar di Jawa Barat</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <span class="info-icon">📍</span>
+          <div>
+            <div class="info-label">Lokasi</div>
+            <div class="info-val">Kabupaten Subang, Jawa Barat</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <span class="info-icon">🌿</span>
+          <div>
+            <div class="info-label">Varietas Unggulan</div>
+            <div class="info-val">Nanas Subang (Ananas comosus)</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <span class="info-icon">🏆</span>
+          <div>
+            <div class="info-label">Produksi</div>
+            <div class="info-val">Sentra nanas terbesar Jawa Barat</div>
+          </div>
+        </div>
+        <div class="info-card">
+          <span class="info-icon">💰</span>
+          <div>
+            <div class="info-label">Harga Pasaran 2026</div>
+            <div class="info-val">Rp 8.000 – Rp 12.000 / kg</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="landing-desc">
+        <p>
+          Petani nanas Subang menghadapi tantangan klasik: setelah panen, ratusan nanas
+          dengan berat yang beragam harus <strong>diurutkan dan digrading</strong> sebelum
+          dijual ke pasar. Tanpa pengurutan, penentuan harga menjadi tidak akurat.
+        </p>
+        <p>
+          Studi kasus ini membandingkan dua paradigma algoritma —
+          <span class="hl-bf">Brute Force (Bubble Sort)</span> dan
+          <span class="hl-dc">Divide & Conquer (Merge Sort)</span> —
+          dalam menyelesaikan masalah pengurutan nyata hasil panen nanas Subang.
+        </p>
+      </div>
+
+      <div class="algo-preview">
+        <div class="algo-chip bf">⚡ Brute Force — Bubble Sort — O(n²)</div>
+        <span class="vs">VS</span>
+        <div class="algo-chip dc">🧩 Divide & Conquer — Merge Sort — O(n log n)</div>
+      </div>
+
+      <button class="btn-start" onclick="goToApp()">
+        Mulai Simulasi &nbsp; →
+      </button>
+
+      <div class="landing-author">Pandu Pradana Putra &nbsp;·&nbsp; 2400018246</div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       HALAMAN 2 — APLIKASI SORTING
+  ══════════════════════════════════════ -->
+  <div id="page-app" class="page">
+
+    <header>
+      <button class="btn-back" onclick="goToLanding()">← Kembali</button>
+      <div class="badge">Strategi Algoritma — Universitas Ahmad Dahlan</div>
+      <h1>🍍 Sorting Nanas Subang</h1>
+      <p class="sub">Brute Force (Bubble Sort) vs Divide &amp; Conquer (Merge Sort)</p>
+      <p class="author">Pandu Pradana Putra &nbsp;·&nbsp; 2400018246</p>
+    </header>
+
+    <main>
+
+      <!-- INPUT -->
+      <div class="card">
+        <div class="card-title">Input</div>
+        <h2>Data Panen Nanas</h2>
+        <div class="input-wrap">
+          <label>Jumlah nanas dipanen:</label>
+          <input type="number" id="jumlah" value="20" min="5" max="500" />
+          <button class="btn" onclick="jalankan()">🔄 Generate &amp; Sort</button>
+        </div>
+        <p class="hint">Berat tiap nanas di-generate acak antara 0.3 kg – 3.0 kg</p>
+      </div>
+
+      <!-- DATA SEBELUM -->
+      <div class="card" id="section-data" style="display:none">
+        <div class="card-title">Data Masukan</div>
+        <h2>Berat Nanas Sebelum Diurutkan</h2>
+        <div class="chips" id="box-before"></div>
+      </div>
+
+      <!-- DATA SESUDAH -->
+      <div class="card" id="section-hasil" style="display:none">
+        <div class="card-title">Output</div>
+        <h2>Berat Nanas Setelah Diurutkan</h2>
+        <div class="chips" id="box-after"></div>
+      </div>
+
+      <!-- PERBANDINGAN -->
+      <div class="card" id="section-compare" style="display:none">
+        <div class="card-title">Analisis</div>
+        <h2>Perbandingan Algoritma</h2>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Pendekatan</th>
+              <th>Algoritma</th>
+              <th>Langkah</th>
+              <th>Kompleksitas</th>
+              <th>Cara Kerja</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="bf">
+              <td><span class="tag tag-bf">Brute Force</span></td>
+              <td><strong>Bubble Sort</strong></td>
+              <td><span class="langkah-num" id="langkah-bf">—</span></td>
+              <td>O(n²)</td>
+              <td>Bandingin satu-satu, tuker-tukeran</td>
+            </tr>
+            <tr class="dc">
+              <td><span class="tag tag-dc">Divide &amp; Conquer</span></td>
+              <td><strong>Merge Sort</strong></td>
+              <td><span class="langkah-num" id="langkah-dc">—</span></td>
+              <td>O(n log n)</td>
+              <td>Bagi dua tumpukan, urutkan, gabung</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="kesimpulan" id="kesimpulan"></div>
+      </div>
+
+      <!-- GRADING -->
+      <div class="card" id="section-grade" style="display:none">
+        <div class="card-title">Harga Pasaran Subang 2026</div>
+        <h2>Grading Hasil Panen</h2>
+        <div class="grade-grid">
+          <div class="grade-card kecil">
+            <span class="grade-emoji">🟢</span>
+            <span class="grade-name">Kecil</span>
+            <span class="grade-range">&lt; 1 kg</span>
+            <span class="grade-price">Rp 8.000 / kg</span>
+            <span class="grade-count" id="jml-kecil">0</span>
+            <span class="grade-range">buah</span>
+          </div>
+          <div class="grade-card sedang">
+            <span class="grade-emoji">🟡</span>
+            <span class="grade-name">Sedang</span>
+            <span class="grade-range">1 – 2 kg</span>
+            <span class="grade-price">Rp 10.000 / kg</span>
+            <span class="grade-count" id="jml-sedang">0</span>
+            <span class="grade-range">buah</span>
+          </div>
+          <div class="grade-card besar">
+            <span class="grade-emoji">🔴</span>
+            <span class="grade-name">Besar</span>
+            <span class="grade-range">&gt; 2 kg</span>
+            <span class="grade-price">Rp 12.000 / kg</span>
+            <span class="grade-count" id="jml-besar">0</span>
+            <span class="grade-range">buah</span>
+          </div>
+        </div>
+        <div class="total-box">
+          <span class="label">💰 Total Estimasi Nilai Panen</span>
+          <span class="amount" id="total-harga">Rp 0</span>
+        </div>
+      </div>
+
+      <!-- RIWAYAT -->
+      <div class="card">
+        <div class="card-title">Firebase Firestore</div>
+        <h2>📋 Riwayat Sorting</h2>
+        <div id="riwayat-list">
+          <p class="riwayat-empty">Belum ada riwayat. Jalankan sorting dulu!</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+  <script>
+    function goToApp() {
+      document.getElementById('page-landing').classList.remove('active');
+      document.getElementById('page-app').classList.add('active');
+      window.scrollTo(0, 0);
+    }
+    function goToLanding() {
+      document.getElementById('page-app').classList.remove('active');
+      document.getElementById('page-landing').classList.add('active');
+      window.scrollTo(0, 0);
+    }
+  </script>
+</body>
+</html>
