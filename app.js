@@ -1,6 +1,6 @@
 // ================================================
 //  SORTING NANAS SUBANG - Web App
-//  Implementasi: Brute Force vs Divide & Conquer
+//  Implementasi: Bubble Sort, Merge Sort, dan Strassen
 // ================================================
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -73,12 +73,88 @@ function gabung(kiri, kanan) {
   return hasil.concat(kiri.slice(i)).concat(kanan.slice(j));
 }
 
+// ── DIVIDE & CONQUER: Strassen Matrix Multiplication ──
+function tambah(A, B) {
+  return A.map((baris, i) => baris.map((nilai, j) => nilai + B[i][j]));
+}
+
+function kurang(A, B) {
+  return A.map((baris, i) => baris.map((nilai, j) => nilai - B[i][j]));
+}
+
+function strassen(A, B, statistik = { perkalian: 0 }) {
+  const n = A.length;
+
+  if (n === 1) {
+    statistik.perkalian++;
+    return [[A[0][0] * B[0][0]]];
+  }
+
+  const m = n / 2;
+  const potong = (M, baris, kolom) =>
+    Array.from({ length: m }, (_, i) => M[baris + i].slice(kolom, kolom + m));
+
+  const A11 = potong(A, 0, 0), A12 = potong(A, 0, m);
+  const A21 = potong(A, m, 0), A22 = potong(A, m, m);
+  const B11 = potong(B, 0, 0), B12 = potong(B, 0, m);
+  const B21 = potong(B, m, 0), B22 = potong(B, m, m);
+
+  // Tujuh perkalian rekursif sesuai formulasi pada kode studi kasus.
+  const M1 = strassen(kurang(A12, A22), tambah(B21, B22), statistik);
+  const M2 = strassen(tambah(A11, A22), tambah(B11, B22), statistik);
+  const M3 = strassen(kurang(A11, A21), tambah(B11, B12), statistik);
+  const M4 = strassen(tambah(A11, A12), B22, statistik);
+  const M5 = strassen(A11, kurang(B12, B22), statistik);
+  const M6 = strassen(A22, kurang(B21, B11), statistik);
+  const M7 = strassen(tambah(A21, A22), B11, statistik);
+
+  const C11 = tambah(kurang(tambah(M1, M2), M4), M6);
+  const C12 = tambah(M4, M5);
+  const C21 = tambah(M6, M7);
+  const C22 = kurang(tambah(M2, M5), tambah(M3, M7));
+
+  return [
+    ...C11.map((baris, i) => baris.concat(C12[i])),
+    ...C21.map((baris, i) => baris.concat(C22[i]))
+  ];
+}
+
+function bacaMatriks(prefix) {
+  return [
+    [Number(document.getElementById(`${prefix}00`).value), Number(document.getElementById(`${prefix}01`).value)],
+    [Number(document.getElementById(`${prefix}10`).value), Number(document.getElementById(`${prefix}11`).value)]
+  ];
+}
+
+window.jalankanStrassen = function () {
+  const A = bacaMatriks('a');
+  const B = bacaMatriks('b');
+  const statistik = { perkalian: 0 };
+  const hasil = strassen(A, B, statistik);
+
+  document.getElementById('matrix-result').innerHTML =
+    hasil.flat().map(nilai => `<span>${nilai.toLocaleString('id-ID')}</span>`).join('');
+  document.getElementById('strassen-steps').textContent = statistik.perkalian;
+
+  const [a, b, c, d] = A.flat();
+  const [e, f, g, h] = B.flat();
+  const M1 = (b - d) * (g + h);
+  const M2 = (a + d) * (e + h);
+  const M3 = (a - c) * (e + f);
+  const M4 = (a + b) * h;
+  const M5 = a * (f - h);
+  const M6 = d * (g - e);
+  const M7 = (c + d) * e;
+  document.getElementById('strassen-formula').textContent =
+    `M1=${M1}, M2=${M2}, M3=${M3}, M4=${M4}, M5=${M5}, M6=${M6}, M7=${M7}`;
+};
+
 // ── Render data box ───────────────────────────────
 function renderDataBox(elId, data) {
   const el = document.getElementById(elId);
   el.innerHTML = data.map(b => {
     const cls = b < 1 ? 'kecil' : b <= 2 ? 'sedang' : 'besar';
-    return `<span class="${cls}">${b} kg</span>`;
+    return `<span class="chip ${cls}">${b} kg</span>`;
   }).join('');
 }
 
@@ -170,9 +246,9 @@ window.jalankan = function () {
   document.getElementById('section-compare').style.display = 'block';
 
   // Tampilkan grading
-  document.getElementById('jml-kecil').textContent  = kecil  + ' buah';
-  document.getElementById('jml-sedang').textContent = sedang + ' buah';
-  document.getElementById('jml-besar').textContent  = besar  + ' buah';
+  document.getElementById('jml-kecil').textContent  = kecil;
+  document.getElementById('jml-sedang').textContent = sedang;
+  document.getElementById('jml-besar').textContent  = besar;
   document.getElementById('total-harga').textContent = rupiah(Math.round(total));
   document.getElementById('section-grade').style.display = 'block';
 

@@ -1,6 +1,6 @@
 # 🍍 Sorting Nanas Subang
 
-Studi kasus Strategi Algoritma — perbandingan **Brute Force (Bubble Sort)** vs **Divide & Conquer (Merge Sort)** pada pengurutan hasil panen nanas di Subang.
+Studi kasus Strategi Algoritma yang mendemonstrasikan **Brute Force (Bubble Sort)** serta **Divide & Conquer (Merge Sort dan Strassen Matrix Multiplication)** pada data hasil panen nanas di Subang.
 
 **Pandu Pradana Putra | 2400018246 | Universitas Ahmad Dahlan**
 
@@ -8,6 +8,8 @@ Studi kasus Strategi Algoritma — perbandingan **Brute Force (Bubble Sort)** vs
 - Generate data berat nanas acak (0.3 – 3.0 kg)
 - Sorting dengan Bubble Sort dan Merge Sort
 - Perbandingan jumlah langkah & kompleksitas
+- Simulasi perkalian matriks 2×2 dengan algoritma Strassen
+- Visualisasi tujuh perkalian rekursif Strassen (M1–M7)
 - Grading harga nanas Subang 2026
 - Riwayat sorting tersimpan di Firebase
 

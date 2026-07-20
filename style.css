@@ -125,6 +125,8 @@
 }
 .algo-chip.bf { background: rgba(251,191,36,0.15); border: 1.5px solid rgba(251,191,36,0.35); color: #fcd34d; }
 .algo-chip.dc { background: rgba(134,239,172,0.12); border: 1.5px solid rgba(134,239,172,0.3); color: #86efac; }
+.algo-chip.strassen { background: rgba(147,197,253,0.12); border: 1.5px solid rgba(147,197,253,0.3); color: #bfdbfe; }
+.algo-chip sup { font-size: 0.62em; }
 .vs { color: rgba(255,255,255,0.35); font-weight: 800; font-size: 0.85rem; }
 
 .btn-start {
@@ -398,6 +400,104 @@ main {
   color: #14532d;
 }
 
+/* ── STRASSEN MATRIX ── */
+.strassen-card {
+  border-top: 4px solid #2563eb;
+}
+.strassen-card .card-title { color: #2563eb; }
+.strassen-intro {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  margin-top: -10px;
+  margin-bottom: 22px;
+}
+.matrix-workspace {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 22px;
+  border-radius: 14px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+}
+.matrix-block { text-align: center; }
+.matrix-block label {
+  display: block;
+  margin-bottom: 9px;
+  color: #1e3a8a;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.matrix-input,
+.matrix-result {
+  display: grid;
+  grid-template-columns: repeat(2, 58px);
+  gap: 7px;
+  padding: 8px 13px;
+  border-left: 3px solid #2563eb;
+  border-right: 3px solid #2563eb;
+  border-radius: 8px;
+}
+.matrix-input input,
+.matrix-result span {
+  width: 58px;
+  min-height: 42px;
+  border-radius: 8px;
+  font: 700 0.92rem 'Inter', sans-serif;
+  text-align: center;
+}
+.matrix-input input {
+  border: 1px solid #bfdbfe;
+  background: #fff;
+  color: var(--text);
+}
+.matrix-input input:focus {
+  outline: 2px solid #60a5fa;
+  border-color: transparent;
+}
+.matrix-result span {
+  display: grid;
+  place-items: center;
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+.matrix-operator {
+  color: #1d4ed8;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+.strassen-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+}
+.strassen-stat {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.strassen-stat strong {
+  color: #1d4ed8;
+  font-size: 1.8rem;
+}
+.strassen-formula {
+  margin-top: 14px;
+  padding: 11px 14px;
+  overflow-x: auto;
+  border-radius: 9px;
+  background: #0f172a;
+  color: #bfdbfe;
+  font-family: Consolas, monospace;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
 /* ── GRADE CARDS ── */
 .grade-grid {
   display: grid;
@@ -473,4 +573,8 @@ main {
   .grade-grid  { grid-template-columns: 1fr; }
   .input-wrap  { flex-direction: column; align-items: flex-start; }
   .total-box   { flex-direction: column; gap: 4px; text-align: center; }
+  .matrix-workspace { flex-direction: column; }
+  .matrix-operator { transform: rotate(90deg); }
+  .strassen-actions { flex-direction: column; align-items: stretch; }
+  .strassen-stat { justify-content: center; }
 }

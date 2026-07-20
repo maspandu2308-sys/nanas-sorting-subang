@@ -67,17 +67,18 @@
           dijual ke pasar. Tanpa pengurutan, penentuan harga menjadi tidak akurat.
         </p>
         <p>
-          Studi kasus ini membandingkan dua paradigma algoritma —
+          Studi kasus ini mendemonstrasikan dua paradigma algoritma —
           <span class="hl-bf">Brute Force (Bubble Sort)</span> dan
-          <span class="hl-dc">Divide & Conquer (Merge Sort)</span> —
-          dalam menyelesaikan masalah pengurutan nyata hasil panen nanas Subang.
+          <span class="hl-dc">Divide &amp; Conquer (Merge Sort dan Strassen)</span> —
+          untuk pengurutan hasil panen dan perkalian matriks data distribusi nanas.
         </p>
       </div>
 
       <div class="algo-preview">
         <div class="algo-chip bf">⚡ Brute Force — Bubble Sort — O(n²)</div>
-        <span class="vs">VS</span>
+        <span class="vs">DAN</span>
         <div class="algo-chip dc">🧩 Divide & Conquer — Merge Sort — O(n log n)</div>
+        <div class="algo-chip strassen">✖️ Divide &amp; Conquer — Strassen — O(n<sup>2,807</sup>)</div>
       </div>
 
       <button class="btn-start" onclick="goToApp()">
@@ -98,7 +99,7 @@
       <button class="btn-back" onclick="goToLanding()">← Kembali</button>
       <div class="badge">Strategi Algoritma — Universitas Ahmad Dahlan</div>
       <h1>🍍 Sorting Nanas Subang</h1>
-      <p class="sub">Brute Force (Bubble Sort) vs Divide &amp; Conquer (Merge Sort)</p>
+      <p class="sub">Bubble Sort, Merge Sort, dan Strassen Matrix Multiplication</p>
       <p class="author">Pandu Pradana Putra &nbsp;·&nbsp; 2400018246</p>
     </header>
 
@@ -197,6 +198,61 @@
         <div class="total-box">
           <span class="label">💰 Total Estimasi Nilai Panen</span>
           <span class="amount" id="total-harga">Rp 0</span>
+        </div>
+      </div>
+
+      <!-- STRASSEN MATRIX MULTIPLICATION -->
+      <div class="card strassen-card" id="section-strassen">
+        <div class="card-title">Divide &amp; Conquer</div>
+        <h2>Strassen Matrix Multiplication</h2>
+        <p class="strassen-intro">
+          Strassen bukan algoritma sorting. Metode ini membagi matriks menjadi submatriks
+          dan mengurangi perkalian rekursif dari 8 menjadi 7. Ubah nilai matriks A dan B,
+          lalu hitung hasilnya.
+        </p>
+
+        <div class="matrix-workspace">
+          <div class="matrix-block">
+            <label>Matriks A</label>
+            <div class="matrix-input" data-matrix="A">
+              <input id="a00" type="number" value="1" aria-label="A baris 1 kolom 1" />
+              <input id="a01" type="number" value="2" aria-label="A baris 1 kolom 2" />
+              <input id="a10" type="number" value="3" aria-label="A baris 2 kolom 1" />
+              <input id="a11" type="number" value="4" aria-label="A baris 2 kolom 2" />
+            </div>
+          </div>
+
+          <span class="matrix-operator">×</span>
+
+          <div class="matrix-block">
+            <label>Matriks B</label>
+            <div class="matrix-input" data-matrix="B">
+              <input id="b00" type="number" value="5" aria-label="B baris 1 kolom 1" />
+              <input id="b01" type="number" value="6" aria-label="B baris 1 kolom 2" />
+              <input id="b10" type="number" value="7" aria-label="B baris 2 kolom 1" />
+              <input id="b11" type="number" value="8" aria-label="B baris 2 kolom 2" />
+            </div>
+          </div>
+
+          <span class="matrix-operator">=</span>
+
+          <div class="matrix-block result-block">
+            <label>Hasil A × B</label>
+            <div class="matrix-result" id="matrix-result" aria-live="polite">
+              <span>19</span><span>22</span><span>43</span><span>50</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="strassen-actions">
+          <button class="btn" type="button" onclick="jalankanStrassen()">🧮 Hitung dengan Strassen</button>
+          <div class="strassen-stat">
+            <strong id="strassen-steps">7</strong>
+            <span>perkalian skalar (konvensional: 8)</span>
+          </div>
+        </div>
+        <div class="strassen-formula" id="strassen-formula">
+          M1=12, M2=65, M3=35, M4=24, M5=-2, M6=8, M7=30
         </div>
       </div>
 
