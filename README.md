@@ -5,7 +5,7 @@ Studi kasus Strategi Algoritma yang mendemonstrasikan **Brute Force (Bubble Sort
 **Pandu Pradana Putra | 2400018246 | Universitas Ahmad Dahlan**
 
 ## Fitur
-- Generate data berat nanas acak (0.3 – 3.0 kg)
+- Dataset tetap berisi 100 data berat nanas hasil pengukuran
 - Sorting dengan Bubble Sort dan Merge Sort
 - Perbandingan jumlah langkah & kompleksitas
 - Simulasi perkalian matriks 2×2 dengan algoritma Strassen
@@ -15,5 +15,5 @@ Studi kasus Strategi Algoritma yang mendemonstrasikan **Brute Force (Bubble Sort
 
 ## Cara Pakai
 1. Buka `index.html`
-2. Masukkan jumlah nanas
-3. Klik **Generate & Sort**
+2. Klik **Urutkan 100 Data**
+3. Sistem mengurutkan dataset yang sama dengan Bubble Sort dan Merge Sort
