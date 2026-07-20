@@ -44,6 +44,12 @@ const DATA_PANEN = [
   0.8, 1.5, 2.2, 1.0, 1.8, 2.6, 1.2, 2.3, 1.6, 2.0
 ];
 
+// Skenario Strassen untuk 100 data yang disusun menjadi matriks 10×10.
+// Karena implementasi rekursif memerlukan pangkat dua, matriks dipadding ke 16×16.
+const LANGKAH_STRASSEN_100 = 7 ** 4;       // 2.401 perkalian skalar
+const KONVENSIONAL_PADDING = 16 ** 3;      // 4.096 perkalian skalar
+const KONVENSIONAL_LANGSUNG = 10 ** 3;     // 1.000 perkalian skalar
+
 // ── BRUTE FORCE: Bubble Sort ─────────────────────
 function bubbleSort(data) {
   const arr = [...data];
@@ -143,7 +149,6 @@ window.jalankanStrassen = function () {
   document.getElementById('matrix-result').innerHTML =
     hasil.flat().map(nilai => `<span>${nilai.toLocaleString('id-ID')}</span>`).join('');
   document.getElementById('strassen-steps').textContent = statistik.perkalian;
-  document.getElementById('langkah-strassen').textContent = statistik.perkalian;
 
   const [a, b, c, d] = A.flat();
   const [e, f, g, h] = B.flat();
@@ -249,11 +254,22 @@ window.jalankan = function () {
   // Tampilkan perbandingan
   document.getElementById('langkah-bf').textContent = langkahBS.toLocaleString('id-ID');
   document.getElementById('langkah-dc').textContent = langkahMS.toLocaleString('id-ID');
+  document.getElementById('langkah-strassen').textContent = LANGKAH_STRASSEN_100.toLocaleString('id-ID');
+  const hematStrassen = KONVENSIONAL_PADDING - LANGKAH_STRASSEN_100;
+  const persenHematStrassen = (hematStrassen / KONVENSIONAL_PADDING * 100)
+    .toLocaleString('id-ID', { maximumFractionDigits: 1 });
+  const rasioStrassen = (KONVENSIONAL_PADDING / LANGKAH_STRASSEN_100)
+    .toLocaleString('id-ID', { maximumFractionDigits: 2 });
   document.getElementById('kesimpulan').innerHTML = `
     <div>✅ Merge Sort lebih hemat ${(langkahBS - langkahMS).toLocaleString('id-ID')} langkah
       (${Math.round(langkahBS / langkahMS)}x lebih efisien dari Bubble Sort)</div>
-    <div>✅ Strassen memakai 7 perkalian skalar, hemat 1 langkah atau 12,5%
-      (1,14x lebih efisien dari perkalian matriks konvensional 2×2)</div>`;
+    <div>✅ Strassen memakai ${LANGKAH_STRASSEN_100.toLocaleString('id-ID')} perkalian skalar.
+      Dibanding matriks 16×16 konvensional (${KONVENSIONAL_PADDING.toLocaleString('id-ID')}),
+      hemat ${hematStrassen.toLocaleString('id-ID')} langkah atau ${persenHematStrassen}%
+      (${rasioStrassen}x lebih efisien).</div>
+    <div class="efficiency-warning">⚠️ Catatan: perkalian langsung matriks 10×10 hanya membutuhkan
+      ${KONVENSIONAL_LANGSUNG.toLocaleString('id-ID')} langkah. Karena biaya padding,
+      Strassen belum efektif untuk ukuran 100 data ini.</div>`;
   document.getElementById('section-compare').style.display = 'block';
 
   // Tampilkan grading

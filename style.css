@@ -416,6 +416,10 @@ main {
   padding-top: 8px;
   border-top: 1px solid #86efac;
 }
+.kesimpulan .efficiency-warning {
+  color: #92400e;
+  border-top-color: #fcd34d;
+}
 .dataset-summary {
   display: inline-flex;
   align-items: center;
