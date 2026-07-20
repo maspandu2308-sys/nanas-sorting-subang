@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sorting Nanas Subang</title>
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 <body>
 
@@ -162,6 +162,16 @@
               <td>O(n log n)</td>
               <td>Bagi dua tumpukan, urutkan, gabung</td>
             </tr>
+            <tr class="strassen">
+              <td><span class="tag tag-strassen">Divide &amp; Conquer</span></td>
+              <td><strong>Strassen</strong><span class="algo-note">Perkalian matriks 2×2</span></td>
+              <td>
+                <span class="langkah-num" id="langkah-strassen">7</span>
+                <span class="step-note">vs 8 konvensional</span>
+              </td>
+              <td>O(n<sup>2,807</sup>)</td>
+              <td>7 perkalian submatriks, lalu gabungkan</td>
+            </tr>
           </tbody>
         </table>
         <div class="kesimpulan" id="kesimpulan"></div>
@@ -270,7 +280,7 @@
     </main>
   </div>
 
-  <script type="module" src="app.js?v=3"></script>
+  <script type="module" src="app.js?v=4"></script>
   <script>
     function goToApp() {
       document.getElementById('page-landing').classList.remove('active');

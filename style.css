@@ -370,6 +370,7 @@ main {
 .compare-table tr:last-child td { border-bottom: none; }
 .compare-table tr.bf { background: #fffbeb; }
 .compare-table tr.dc { background: #f0fdf4; }
+.compare-table tr.strassen { background: #eff6ff; }
 
 .langkah-num {
   font-size: 1.3rem;
@@ -378,6 +379,7 @@ main {
 }
 .bf .langkah-num { color: #b45309; }
 .dc .langkah-num { color: #16a34a; }
+.strassen .langkah-num { color: #2563eb; }
 
 .tag {
   display: inline-block;
@@ -388,6 +390,16 @@ main {
 }
 .tag-bf { background: #fef3c7; color: #b45309; }
 .tag-dc { background: var(--green-light); color: #166534; }
+.tag-strassen { background: #dbeafe; color: #1d4ed8; }
+.algo-note,
+.step-note {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
 
 .kesimpulan {
   margin-top: 16px;
@@ -398,6 +410,11 @@ main {
   font-weight: 600;
   font-size: 0.9rem;
   color: #14532d;
+}
+.kesimpulan div + div {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #86efac;
 }
 .dataset-summary {
   display: inline-flex;

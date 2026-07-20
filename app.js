@@ -143,6 +143,7 @@ window.jalankanStrassen = function () {
   document.getElementById('matrix-result').innerHTML =
     hasil.flat().map(nilai => `<span>${nilai.toLocaleString('id-ID')}</span>`).join('');
   document.getElementById('strassen-steps').textContent = statistik.perkalian;
+  document.getElementById('langkah-strassen').textContent = statistik.perkalian;
 
   const [a, b, c, d] = A.flat();
   const [e, f, g, h] = B.flat();
@@ -248,9 +249,11 @@ window.jalankan = function () {
   // Tampilkan perbandingan
   document.getElementById('langkah-bf').textContent = langkahBS.toLocaleString('id-ID');
   document.getElementById('langkah-dc').textContent = langkahMS.toLocaleString('id-ID');
-  document.getElementById('kesimpulan').textContent =
-    `✅ Merge Sort lebih hemat ${(langkahBS - langkahMS).toLocaleString('id-ID')} langkah ` +
-    `(${Math.round(langkahBS / langkahMS)}x lebih efisien dari Bubble Sort)`;
+  document.getElementById('kesimpulan').innerHTML = `
+    <div>✅ Merge Sort lebih hemat ${(langkahBS - langkahMS).toLocaleString('id-ID')} langkah
+      (${Math.round(langkahBS / langkahMS)}x lebih efisien dari Bubble Sort)</div>
+    <div>✅ Strassen memakai 7 perkalian skalar, hemat 1 langkah atau 12,5%
+      (1,14x lebih efisien dari perkalian matriks konvensional 2×2)</div>`;
   document.getElementById('section-compare').style.display = 'block';
 
   // Tampilkan grading
